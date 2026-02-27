@@ -4,6 +4,8 @@
  */
 package atividade00.pm;
 
+import java.util.Scanner;
+
 /**
  *
  * @author glbra
@@ -14,7 +16,19 @@ public class Atividade00PM {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        // TODO code application logic here
+        System.out.println("Digite um número inteiro:");
+
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        int fat = 1;
+        for(int i = 1; i <= n; i++)
+        {
+            fat *= i;
+        }
+        System.out.println("O fatorial de " + n + " é: " + fat);
+
+        sc.close();
     }
+
     
 }
