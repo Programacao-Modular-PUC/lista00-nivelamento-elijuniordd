@@ -16,39 +16,56 @@ public class Atividade00PM {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-        Scanner teclado = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        System.out.println("Quantos alunos tem em cada turma?");
-        int n = teclado.nextInt();
+        System.out.print("Digite o tamanho do vetor X: ");
+        int n = sc.nextInt();
 
-        // Criando os dois vetores com o tamanho que o usuario digitou
-        int[] vetProg = new int[n];
-        int[] vetMod = new int[n];
+        System.out.print("Digite o tamanho do vetor Y: ");
+        int m = sc.nextInt();
 
-        // Lendo as matriculas da primeira turma
-        System.out.println("Digite as matriculas de Programacao:");
+        int[] X = new int[n];
+        int[] Y = new int[m];
+        int[] Z = new int[n + m]; // tamanho máximo possível
+
+        int tamanhoZ = 0;
+
+        // Ler vetor X
+        System.out.println("Digite os elementos do vetor X:");
         for (int i = 0; i < n; i++) {
-            vetProg[i] = teclado.nextInt();
+            X[i] = sc.nextInt();
+            Z[tamanhoZ] = X[i];
+            tamanhoZ++;
         }
 
-        // Lendo as matriculas da segunda turma
-        System.out.println("Digite as matriculas de Modelagem:");
-        for (int i = 0; i < n; i++) {
-            vetMod[i] = teclado.nextInt();
+        // Ler vetor Y
+        System.out.println("Digite os elementos do vetor Y:");
+        for (int i = 0; i < m; i++) {
+            Y[i] = sc.nextInt();
         }
 
-        System.out.println("Alunos que estao nas duas turmas:");
+        // Verificar elementos de Y
+        for (int i = 0; i < m; i++) {
+            boolean existe = false;
 
-        // Agora eu comparo cada um do primeiro vetor com todos do segundo
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++) {
-                if (vetProg[i] == vetMod[j]) {
-                    System.out.println("Matricula: " + vetProg[i]);
+            for (int j = 0; j < tamanhoZ; j++) {
+                if (Y[i] == Z[j]) {
+                    existe = true;
                 }
+            }
+
+            if (!existe) {
+                Z[tamanhoZ] = Y[i];
+                tamanhoZ++;
             }
         }
 
-        teclado.close();
+        System.out.println("Vetor união Z:");
+        for (int i = 0; i < tamanhoZ; i++) {
+            System.out.print(Z[i] + " ");
+        }
+
+        sc.close();
     }
 }
 
