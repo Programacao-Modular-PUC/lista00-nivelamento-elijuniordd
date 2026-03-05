@@ -18,41 +18,51 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int[] vetor = new int[6];
+        double[][] vendas = new double[12][4];
 
-        for (int i = 0; i < 6; i++) {
-            System.out.print("Digite um número: ");
-            vetor[i] = sc.nextInt();
-        }
+        String[] meses = {"Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+                "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"};
 
-        int somaPares = 0;
-        int qtdImpares = 0;
+        for (int i = 0; i < 12; i++) {
 
-        System.out.println("RELATÓRIO");
+            for (int j = 0; j < 4; j++) {
 
-        System.out.println("Números pares:");
-
-        for (int i = 0; i < 6; i++) {
-
-            if (vetor[i] % 2 == 0) {
-                System.out.println("Número " + vetor[i] + " na posição " + (i+1));
-                somaPares += vetor[i];
+                System.out.print("Venda do mês " + meses[i] + " semana " + (j+1) + ": ");
+                vendas[i][j] = sc.nextDouble();
             }
         }
 
-        System.out.println("Soma dos pares = " + somaPares);
+        double totalAno = 0;
 
-        System.out.println("Números ímpares:");
+        System.out.println("\nTotal por mês:");
 
-        for (int i = 0; i < 6; i++) {
+        for (int i = 0; i < 12; i++) {
 
-            if (vetor[i] % 2 != 0) {
-                System.out.println("Número " + vetor[i] + " na posição " + (i+1));
-                qtdImpares++;
+            double somaMes = 0;
+
+            for (int j = 0; j < 4; j++) {
+                somaMes += vendas[i][j];
             }
+
+            System.out.println(meses[i] + ": " + somaMes);
+
+            totalAno += somaMes;
         }
 
-        System.out.println("Quantidade de ímpares = " + qtdImpares);
+        System.out.println("\nTotal por semana:");
+
+        for (int j = 0; j < 4; j++) {
+
+            double somaSemana = 0;
+
+            for (int i = 0; i < 12; i++) {
+                somaSemana += vendas[i][j];
+            }
+
+            System.out.println("Semana " + (j+1) + ": " + somaSemana);
+        }
+
+        System.out.println("\nTotal vendido no ano: " + totalAno);
 
         sc.close();
     }
