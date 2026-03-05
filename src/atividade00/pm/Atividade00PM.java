@@ -18,35 +18,49 @@ public class Atividade00PM {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        double[] temp = new double[12];
-        String[] meses = {"Janeiro","Fevereiro","Março","Abril","Maio","Junho",
-                "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"};
+        double[] preco = new double[10];
+        int[] quantidade = new int[10];
 
-        for (int i = 0; i < 12; i++) {
-            System.out.print("Temperatura de " + meses[i] + ": ");
-            temp[i] = sc.nextDouble();
+        double totalGeral = 0;
+
+        for (int i = 0; i < 10; i++) {
+
+            System.out.print("Preço do objeto " + (i+1) + ": ");
+            preco[i] = sc.nextDouble();
+
+            System.out.print("Quantidade vendida: ");
+            quantidade[i] = sc.nextInt();
         }
 
-        double maior = temp[0];
-        double menor = temp[0];
-        int mesMaior = 0;
-        int mesMenor = 0;
+        int maisVendido = 0;
 
-        for (int i = 1; i < 12; i++) {
+        System.out.println("\nRELATÓRIO");
 
-            if (temp[i] > maior) {
-                maior = temp[i];
-                mesMaior = i;
-            }
+        for (int i = 0; i < 10; i++) {
 
-            if (temp[i] < menor) {
-                menor = temp[i];
-                mesMenor = i;
+            double total = preco[i] * quantidade[i];
+
+            System.out.println("Objeto " + (i+1));
+            System.out.println("Quantidade: " + quantidade[i]);
+            System.out.println("Preço: " + preco[i]);
+            System.out.println("Total: " + total);
+
+            totalGeral += total;
+
+            if (quantidade[i] > quantidade[maisVendido]) {
+                maisVendido = i;
             }
         }
 
-        System.out.println("Maior temperatura: " + maior + " em " + meses[mesMaior]);
-        System.out.println("Menor temperatura: " + menor + " em " + meses[mesMenor]);
+        double comissao = totalGeral * 0.05;
+        double salario = 545 + comissao;
+
+        System.out.println("Total das vendas: " + totalGeral);
+        System.out.println("Comissão: " + comissao);
+        System.out.println("Salário final: " + salario);
+
+        System.out.println("Objeto mais vendido posição: " + (maisVendido+1));
+        System.out.println("Valor: " + preco[maisVendido]);
 
         sc.close();
     }
